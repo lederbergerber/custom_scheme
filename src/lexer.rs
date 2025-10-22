@@ -212,6 +212,5 @@ mod lexer_tests {
 
         let value = parsing_result.iter().nth(1).unwrap().token_string();
         assert_eq!("atom", value);
-
     }
 }
