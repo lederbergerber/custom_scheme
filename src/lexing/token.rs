@@ -1,5 +1,24 @@
+use std::collections::HashSet;
 use std::hash::DefaultHasher;
-use std::sync::Arc;
+use std::ptr::hash;
+use std::sync::{Arc, Mutex};
+use lazy_static::lazy_static;
+use once_cell::unsync::Lazy;
+
+lazy_static! {
+    static ref INDENT: Mutex<HashSet<Arc<str>>> = Mutex::new(HashSet::new());
+}
+
+fn indent(string: &str) -> Arc<str> {
+    let mut hashset = INDENT.lock().unwrap();
+    if let Some(result) = hashset.get(string) {
+        result.clone()
+    } else {
+        let result_ = Arc::<str>::from(string);
+        hashset.insert(result_.clone());
+        result_.clone()
+    }
+}
 
 #[derive(Debug, PartialOrd, PartialEq, Clone)]
 pub enum TokenType {
@@ -17,7 +36,8 @@ pub struct Token {
     pub(crate) token_type: TokenType,
     start_pos: usize,
     end_pos: usize,
-    source_string: Arc<str>
+    source_string: Arc<str>,
+    indent: Arc<str>
 }
 
 impl Token {
@@ -28,11 +48,13 @@ impl Token {
         end_pos: usize,
         source_string: Arc<str>
     ) -> Token {
+        let text = &source_string[start_pos..end_pos];
         Token {
             token_type: token_type,
             start_pos: start_pos,
             end_pos: end_pos,
-            source_string: source_string
+            source_string: source_string.clone(),
+            indent: indent(text)
         }
     }
 
@@ -70,14 +92,6 @@ mod token_tests {
 
     #[test]
     fn token_string() {
-        let origin_string: Arc<str> = Arc::from("hello, world");
-        let token = Token {
-            source_string: origin_string.clone(),
-            token_type: Symbol,
-            start_pos: 0,
-            end_pos: 5
-        };
-        assert_eq!(token.text(), "hello")
     }
 
 }

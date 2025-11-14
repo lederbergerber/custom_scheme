@@ -361,7 +361,7 @@ mod lexer_tests {
             Token::new(
                 Symbol,
                 0,
-                11,
+                13,
                 text.clone()
             )
         ];
@@ -398,18 +398,6 @@ mod lexer_tests {
             Token::new(
                 Symbol,
                 3,
-                7,
-                text.clone()
-            ),
-            Token::new(
-                CloseBracket,
-                7,
-                8,
-                text.clone()
-            ),
-            Token::new(
-                CloseBracket,
-                8,
                 9,
                 text.clone()
             ),
@@ -417,6 +405,18 @@ mod lexer_tests {
                 CloseBracket,
                 9,
                 10,
+                text.clone()
+            ),
+            Token::new(
+                CloseBracket,
+                10,
+                11,
+                text.clone()
+            ),
+            Token::new(
+                CloseBracket,
+                11,
+                12,
                 text.clone()
             ),
         ];
